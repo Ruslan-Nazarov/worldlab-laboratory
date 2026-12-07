@@ -61,7 +61,17 @@ Cross-lab workflows allow branching a world (`fork`), running paired experiments
 
 ---
 
-## 5. Installation & Minimal Reproducible Run
+## 5. Screenshots
+
+### Six-Laboratory Workspace & Cross-Lab Scenarios
+![LAboratoRY Workspace Shell](docs/screenshots/laboratory_workspace.png)
+
+### Physics Theater & Scenario Branch Comparison
+![LAboratoRY Physics Theater Simulation](docs/screenshots/laboratory_simulation.png)
+
+---
+
+## 6. Installation & Minimal Reproducible Run
 
 ### Prerequisites
 - Node.js `>=24.15.0`
@@ -89,14 +99,14 @@ npm run package:win
 
 ---
 
-## 6. Test Results & Verification
+## 7. Test Results & Verification
 
 - **Automated Test Suite (`npm test`):** `25/25` Vitest unit and integration tests across 5 suites (`archive-security`, `core-simulation`, `cross-lab`, `modules-math`, `world-research`) verifying deterministic PRNG/forking, AST safety, energy/balance invariants, Zip Slip prevention, and SQLite persistence.
 - **Desktop Packaging & Smoke Tests (`v1.1.0`):** Verified `npm run build`, Windows x64 NSIS/portable packaging (`electron-builder`), `app.asar` byte-for-byte integrity, and Playwright smoke tests on the packaged Windows executable (`TEST_REPORT.md`).
 
 ---
 
-## 7. Limitations & Readiness Stage
+## 8. Limitations & Readiness Stage
 
 - **Readiness Stage:** `v1.1.0` completed desktop release (source-ready; `package.json` retains `"private": true` to prevent accidental npm registry publishing).
 - **Limitations:**
@@ -106,7 +116,7 @@ npm run package:win
 
 ---
 
-## 8. Author Role & AI-Agent Attribution
+## 9. Author Role & AI-Agent Attribution
 
 - **Author (Ruslan Nazarov — AI Product Architect & Researcher):** Conceived the 6-laboratory architecture, defined the epistemic status model (`ADR-001`–`ADR-005`), curated historical source requirements (`SOURCES_AND_LICENSES.md`), and directed `v1.0.0`/`v1.1.0` QA acceptance.
 - **AI Coding Agents:** TypeScript/React implementation, AST `ExpressionEngine`, symplectic Verlet integrator, SQLite/ZIP persistence, and Vitest/Playwright test suites were implemented by AI coding agents under author specifications.
