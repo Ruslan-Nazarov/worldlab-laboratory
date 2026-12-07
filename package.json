@@ -1,0 +1,53 @@
+{
+  "name": "worldlab",
+  "version": "1.1.0",
+  "description": "Лаборатория миров — настольное исследовательское приложение с шестью взаимосвязанными лабораториями",
+  "main": "dist-desktop/main.js",
+  "author": "WorldLab Research Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/worldlab/worldlab.git"
+  },
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build:web": "tsc -p tsconfig.json --noEmit && vite build",
+    "build:desktop": "tsc -p tsconfig.desktop.json",
+    "build": "npm run build:web && npm run build:desktop",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "electron:dev": "npm run build && install-electron && electron .",
+    "package:win": "npm run build && electron-builder --win --x64 --publish never",
+    "schema": "node scripts/schema.cjs",
+    "prebuild:web": "npm run schema",
+    "pretest": "npm run schema",
+    "predev": "npm run schema"
+  },
+  "dependencies": {
+    "csv-parse": "7.0.3",
+    "fflate": "^0.8.2",
+    "lucide-react": "^0.475.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.10",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "ajv": "^8.17.1",
+    "electron": "45.4.1",
+    "electron-builder": "26.18.0",
+    "ts-json-schema-generator": "^2.4.0",
+    "typescript": "^5.7.3",
+    "vite": "7.3.8",
+    "vitest": "5.1.1"
+  },
+  "engines": {
+    "node": ">=24.15.0"
+  },
+  "overrides": {
+    "minimatch@>=7 <11.0.1": "11.0.9"
+  }
+}

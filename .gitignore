@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-desktop/
+release/
+*.sqlite-wal
+*.sqlite-shm
+secrets.enc.json
+
+src/core-model/generated/validate.js

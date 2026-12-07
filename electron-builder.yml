@@ -1,0 +1,40 @@
+appId: org.worldlab.desktop
+productName: Лаборатория миров
+copyright: Copyright © 2026 WorldLab Research Team
+publish: null
+directories:
+  output: release
+  buildResources: build
+extraResources:
+  - from: examples
+    to: examples
+files:
+  - dist/**/*
+  - dist-desktop/**/*
+  - package.json
+  - LICENSE*
+  - README.md
+  - ARCHITECTURE.md
+  - USER_GUIDE.md
+  - MODEL_CATALOG.md
+  - SOURCES_AND_LICENSES.md
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  signAndEditExecutable: false
+nsis:
+  artifactName: WorldLab-Setup-${version}-x64.exe
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  installerLanguages:
+    - ru_RU
+    - en_US
+portable:
+  artifactName: WorldLab-Portable-${version}-x64.exe
